@@ -60,3 +60,49 @@ create table role (
 	foreign key (title_id) references title(id),
 	unique (actor_id, title_id, character_name)
 );
+
+create type plan_quality as enum ('HD', 'FHD', 'UHD');
+
+create table plan (
+	id bigint generated always as identity primary key,
+	display_name varchar(10) not null,
+	quality plan_quality not null,
+	price decimal(5, 2) not null,
+	max_screens int not null default 2,
+	description varchar(1000)
+);
+
+create table subscriber (
+	id bigint generated always as identity primary key,
+	name varchar(20) not null,
+	surname varchar(20) not null,
+	dob date not null,
+	city varchar(30) not null,
+	email varchar(50) not null,
+	country varchar(20) not null,
+
+	constraint min_age check (dob <= CURRENT_DATE - INTERVAL '16 years')
+);
+
+create type sub_status as enum ('active', 'canceled', 'expired');
+
+create extension if not exists btree_gist;
+
+create table subscription (
+	id bigint generated always as identity primary key,
+	plan_id bigint not null,
+	sub_id bigint not null,
+	start_date date not null,
+	end_date date not null,
+	status sub_status not null default 'active',
+	total_value decimal(6, 2) not null,
+
+	foreign key (plan_id) references plan(id),
+	foreign key (sub_id) references subscriber(id),
+
+	constraint valid_range check (start_date <= end_date),
+	constraint no_overlapping_subscriptions exclude using gist (
+        sub_id with =,
+        daterange(start_date, end_date, '[]') with &&
+    )
+);
