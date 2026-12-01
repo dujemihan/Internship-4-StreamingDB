@@ -38,3 +38,25 @@ create table episode (
 	unique (season_id, number)
 );
 
+create type role_type as enum ('main', 'secondary', 'guest');
+
+create table actor (
+	id bigint generated always as identity primary key,
+	name varchar(20) not null,
+	surname varchar(20) not null,
+	country varchar(50) not null,
+	dob date not null,
+	active bool not null default true
+);
+
+create table role (
+	id bigint generated always as identity primary key,
+	actor_id bigint not null,
+	title_id bigint not null,
+	character_name varchar(50) not null,
+	type role_type not null,
+
+	foreign key (actor_id) references actor(id),
+	foreign key (title_id) references title(id),
+	unique (actor_id, title_id, character_name)
+);
