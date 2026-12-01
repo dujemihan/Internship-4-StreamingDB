@@ -29,11 +29,12 @@ create table season (
 
 create table episode (
 	id bigint generated always as identity primary key,
-	season_id bigint not null references season(id),
+	season_id bigint not null,
 	name varchar(100) not null,
 	number int not null,
 	duration_min int not null,
 
+	foreign key (season_id) references season(id),
 	unique (season_id, number)
 );
 
