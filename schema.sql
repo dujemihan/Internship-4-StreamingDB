@@ -7,12 +7,10 @@ create table title (
 	name varchar(100) not null,
 	release_year int not null,
 	country varchar(25) not null,
-	
 	status title_status not null,
 	type title_type not null,
 	age title_age not null,
 	trailer_available bool,
-
 	unique (id, type)
 );
 
@@ -22,7 +20,6 @@ create table season (
 	release_year int not null,
 	title_id bigint not null,
 	title_type title_type not null default 'series' check (title_type = 'series'),
-	
 	foreign key (title_id, title_type) references title (id, type),
 	unique (title_id, number)
 );
@@ -33,7 +30,6 @@ create table episode (
 	name varchar(100) not null,
 	number int not null,
 	duration_min int not null,
-
 	foreign key (season_id) references season(id),
 	unique (season_id, number)
 );
@@ -55,7 +51,6 @@ create table role (
 	title_id bigint not null,
 	character_name varchar(50) not null,
 	type role_type not null,
-
 	foreign key (actor_id) references actor(id),
 	foreign key (title_id) references title(id),
 	unique (actor_id, title_id, character_name)
@@ -80,7 +75,6 @@ create table subscriber (
 	city varchar(30) not null,
 	email varchar(50) not null,
 	country varchar(20) not null,
-
 	constraint min_age check (dob <= CURRENT_DATE - INTERVAL '16 years')
 );
 
@@ -96,10 +90,8 @@ create table subscription (
 	end_date date not null,
 	status sub_status not null default 'active',
 	total_value decimal(6, 2) not null,
-
 	foreign key (plan_id) references plan(id),
 	foreign key (sub_id) references subscriber(id),
-
 	constraint valid_range check (start_date <= end_date),
 	constraint no_overlapping_subscriptions exclude using gist (
         sub_id with =,
