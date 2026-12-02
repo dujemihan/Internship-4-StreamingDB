@@ -4,6 +4,11 @@ create table country (
 	name varchar(50) not null
 );
 
+create table genre (
+	id bigint generated always as identity primary key,
+	name text
+);
+
 create type title_status as enum ('announced', 'available', 'downloaded');
 create type title_type as enum ('series', 'movie');
 create type title_age as enum('U', '12', '15', '18');
@@ -19,6 +24,15 @@ create table title (
 	trailer_available bool not null,
 	check (release_year > 0),
 	foreign key (country_id) references country(id)
+);
+
+create table title_genre (
+	id bigint generated always as identity primary key,
+	title_id bigint not null,
+	genre_id bigint not null,
+	foreign key (title_id) references title(id),
+	foreign key (genre_id) references genre(id),
+	unique (title_id, genre_id)
 );
 
 create table season (
