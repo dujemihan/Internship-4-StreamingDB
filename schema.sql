@@ -11,7 +11,6 @@ create table title (
 	type title_type not null,
 	age title_age not null,
 	trailer_available bool,
-	unique (id, type)
 );
 
 create table season (
@@ -19,8 +18,7 @@ create table season (
 	number int not null,
 	release_year int not null,
 	title_id bigint not null,
-	title_type title_type not null default 'series' check (title_type = 'series'),
-	foreign key (title_id, title_type) references title (id, type),
+	foreign key (title_id) references title(id),
 	unique (title_id, number)
 );
 
