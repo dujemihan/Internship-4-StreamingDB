@@ -106,3 +106,48 @@ create table subscription (
         daterange(start_date, end_date, '[]') with &&
     )
 );
+
+create type purchase_type as enum ('buy', 'rent');
+
+create table sub_order (
+	id bigint generated always as identity primary key,
+	sub_id bigint not null,
+	purchase_time timestamp not null default now(),
+	subtotal decimal(10, 2) not null,
+	foreign key (sub_id) references subscriber(id)
+);
+
+create table purchase (
+	id bigint generated always as identity primary key,
+	order_id bigint not null,
+	title_id bigint not null,
+	type purchase_type not null,
+	foreign key (order_id) references sub_order(id),
+	foreign key (title_id) references title(id)
+);
+
+create table rating (
+	id bigint generated always as identity primary key,
+	sub_id bigint not null,
+	title_id bigint not null,
+	date date not null default CURRENT_DATE,
+	comment varchar(1000),
+	rating int not null,
+	check (rating between 1 and 10),
+	foreign key (sub_id) references subscriber(id),
+	foreign key (title_id) references title(id),
+	unique (sub_id, title_id)
+);
+
+create type employee_role as enum ('admin', 'mod', 'support', 'editor');
+
+create table employee (
+	id bigint generated always as identity primary key,
+	name varchar(20) not null,
+	surname varchar(20) not null,
+	dob date not null,
+	role employee_role not null,
+	contact varchar(50) not null,
+	signed_nda bool not null default false,
+	constraint min_age check (dob <= CURRENT_DATE - INTERVAL '18 years')
+);
