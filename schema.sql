@@ -1,7 +1,8 @@
 create table country (
 	id bigint generated always as identity primary key,
 	code char(2) not null,
-	name varchar(50) not null
+	name varchar(50) not null,
+	unique (code)
 );
 
 create table genre (
@@ -178,3 +179,4 @@ create table employee (
 	signed_nda bool not null default false,
 	constraint min_age check (dob <= CURRENT_DATE - INTERVAL '18 years')
 );
+
