@@ -163,6 +163,7 @@ create table rating (
 	comment text,
 	rating int not null,
 	check (rating between 1 and 10),
+	check (created_at <= updated_at),
 	foreign key (sub_id) references subscriber(id),
 	foreign key (title_id) references title(id),
 	unique (sub_id, title_id)
