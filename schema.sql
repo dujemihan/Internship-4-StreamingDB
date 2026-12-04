@@ -65,9 +65,10 @@ create table actor (
 	id bigint generated always as identity primary key,
 	name varchar(20) not null,
 	surname varchar(20) not null,
-	country varchar(50) not null,
+	country_id bigint not null,
 	dob date not null,
-	active bool not null default true
+	active bool not null default true,
+	foreign key (country_id) references country(id)
 );
 
 create table role (
