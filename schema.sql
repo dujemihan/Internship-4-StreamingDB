@@ -16,7 +16,7 @@ create type title_age as enum('U', '12', '15', '18');
 
 create table title (
 	id bigint generated always as identity primary key,
-	name varchar(100) not null,
+	name text not null,
 	release_year int not null,
 	country_id bigint not null,
 	status title_status not null,
@@ -50,7 +50,7 @@ create table season (
 create table episode (
 	id bigint generated always as identity primary key,
 	season_id bigint not null,
-	name varchar(100) not null,
+	name text not null,
 	number int not null,
 	duration_min int not null,
 	foreign key (season_id) references season(id),
@@ -175,7 +175,7 @@ create table employee (
 	surname varchar(50) not null,
 	dob date not null,
 	role employee_role not null,
-	contact varchar(50) not null,
+	contact text not null,
 	signed_nda bool not null default false,
 	constraint min_age check (dob <= CURRENT_DATE - INTERVAL '18 years')
 );
