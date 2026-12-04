@@ -1,4 +1,4 @@
--- Small, mostly manual tables
+-- Small, self-contained and mostly manual tables
 
 -- Countries
 insert into country (code, name) values ('PE', 'Peru');
@@ -17,3 +17,11 @@ insert into country (code, name) values ('ZA', 'South Africa');
 -- Genres
 insert into genre (name) values ('horror'), ('thriller'), ('action'), ('documentary'),
 	('musical');
+
+-- Plans
+insert into plan (display_name, quality, price, max_screens) values
+	('Starter', 'HD', 12.99, 1),
+	('Basic', 'HD', 14.49, 3),
+	('Standard', 'FHD', 16.99, 3),
+	('Premium', 'UHD', 19.49, 3),
+	('Ultra', 'UHD', 22.99, 10);
